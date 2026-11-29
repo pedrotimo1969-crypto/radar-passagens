@@ -28,6 +28,14 @@ def corpo(cfg: dict, r: dict) -> str:
   <div style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:8px;background:{COR[a["status"]]};color:#fff;font:bold 11px Arial">{a["titulo"]}</div></td></tr>'''
     alerta = (f'<tr><td colspan="2" style="background:#16a34a;color:#fff;padding:14px 16px;font:bold 15px Arial">'
               f'🎉 ALERTA: {r["alerta"]}</td></tr>') if r["alerta"] else ""
+    pernoite = ""
+    for a in r.get("pernoite") or []:
+        if not a["hoje"]:
+            continue
+        eco = ("" if a["economia_pp"] is None else
+               f' · {brl(abs(a["economia_pp"]))} {"mais barato" if a["economia_pp"] > 0 else "mais caro"} que chegar cedo no dia')
+        pernoite += (f'<tr><td colspan="2" style="padding:10px 16px;border-top:1px solid #e3eae9;font:13px Arial;color:#13283a">'
+                     f'🛏️ <b>{a["nome"]}, chegando na véspera:</b> {brl(a["hoje"])}/pessoa com 1 noite de hotel{eco}</td></tr>')
     botao = (f'<tr><td colspan="2" style="padding:18px 16px"><a href="{url}" style="display:block;text-align:center;'
              f'background:#0e9aa7;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font:bold 15px Arial">'
              f'Ver gráfico, previsão e todos os voos</a></td></tr>') if url else ""
@@ -37,6 +45,7 @@ def corpo(cfg: dict, r: dict) -> str:
   <div style="font:bold 30px Georgia;margin:6px 0">{v["nome"]} 🌴</div>
   <div style="font:14px Arial">Faltam {r["dias"]} dias · {v["origem"]} ✈ {v["destino"]}</div></td></tr>
 {alerta}{linhas}
+{pernoite}
 <tr><td colspan="2" style="padding:14px 16px;font:13px Arial;color:#475569;background:#fffbea">🗓️ {r["janela"]}</td></tr>
 {botao}</table></div>'''
 

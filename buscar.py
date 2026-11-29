@@ -97,6 +97,7 @@ def buscar_periodo_serpapi(cfg: dict, per: dict) -> dict:
                 "saida": trechos[0]["departure_airport"].get("time"),
                 "chegada": chega,
                 "encaixa": d_cheg == per["chegada"] and h_cheg is not None and h_cheg < pref["chegar_ate"],
+                "vespera": d_cheg == (chegada - dt.timedelta(days=1)).isoformat(),
             })
     if faixa:
         faixa = [round(x / divisor) for x in faixa]
@@ -120,7 +121,15 @@ def buscar_periodo_demo(cfg: dict, per: dict, dia: dt.date) -> dict:
             "pp": pp, "total": pp * passageiros(cfg), "cias": c, "escalas": 1,
             "duracao_min": 9 * 60 + rnd.randint(0, 300),
             "saida": f"{chegada - dt.timedelta(days=1)} {rnd.choice([18, 20, 22, 23])}:{rnd.choice(['05', '30', '50'])}",
-            "chegada": f"{d} {h:02d}:{rnd.choice(['10', '25', '40'])}", "encaixa": cedo,
+            "chegada": f"{d} {h:02d}:{rnd.choice(['10', '25', '40'])}", "encaixa": cedo, "vespera": False,
+        })
+    for i, c in enumerate(cias[:2]):  # voos que chegam na véspera (dorme 1 noite em Punta Cana)
+        pp = round(tend * (0.82 + i * 0.05) + rnd.uniform(-120, 120))
+        opcoes.append({
+            "pp": pp, "total": pp * passageiros(cfg), "cias": c, "escalas": 1, "duracao_min": 10 * 60 + rnd.randint(0, 120),
+            "saida": f"{chegada - dt.timedelta(days=1)} 00:15",
+            "chegada": f"{chegada - dt.timedelta(days=1)} {rnd.choice([13, 16, 20])}:{rnd.choice(['10', '57'])}",
+            "encaixa": False, "vespera": True,
         })
     return {"opcoes": opcoes, "nivel": None, "faixa_pp": [4600, 5900], "link": None}
 
@@ -143,10 +152,13 @@ def montar_registro(dia: dt.date, cfg: dict, resultados: dict) -> dict:
         if not ops:
             continue
         boas = [o for o in ops if o["encaixa"]]
+        vesp = [o for o in ops if o.get("vespera")]
         periodos[nome] = {
             "menor_pp": ops[0]["pp"],
             "menor_encaixa_pp": boas[0]["pp"] if boas else None,
             "opcoes": (boas[:4] + [o for o in ops if not o["encaixa"]][:2]),
+            "menor_vespera_pp": vesp[0]["pp"] if vesp else None,
+            "opcoes_vespera": vesp[:3],
             "nivel": res.get("nivel"), "faixa_pp": res.get("faixa_pp"), "link": res.get("link"),
         }
     return {"data": dia.isoformat(), "periodos": periodos}

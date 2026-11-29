@@ -30,6 +30,11 @@ bom    = 4500
 ok     = 5000
 margem_alerta_pct = 5 # "perto" = até 5% acima do alerta (R$ 4.200)
 
+[pernoite]           # estratégia "chegar na véspera e dormir 1 noite em Punta Cana"
+ativo            = true
+hotel_por_quarto = 600   # R$ por quarto por noite (estimativa: hotel simples em Bávaro/perto do aeroporto)
+quartos          = 3     # 6 pessoas em 3 quartos
+
 [busca]
 fonte = "serpapi"      # "serpapi" (Google Flights real) ou "demo"
 moeda = "BRL"

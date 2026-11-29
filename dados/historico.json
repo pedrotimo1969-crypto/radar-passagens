@@ -498,33 +498,8 @@
   "periodos": {
    "19 a 23 de julho": {
     "menor_pp": 4234,
-    "menor_encaixa_pp": 4234,
+    "menor_encaixa_pp": 14338,
     "opcoes": [
-     {
-      "pp": 4234,
-      "total": 25404,
-      "cias": [
-       "COPA"
-      ],
-      "escalas": 1,
-      "duracao_min": 1727,
-      "saida": "2027-07-18 08:00",
-      "chegada": "2027-07-19 11:47",
-      "encaixa": true
-     },
-     {
-      "pp": 10621,
-      "total": 63728,
-      "cias": [
-       "Avianca",
-       "Gol"
-      ],
-      "escalas": 2,
-      "duracao_min": 930,
-      "saida": "2027-07-18 20:55",
-      "chegada": "2027-07-19 11:25",
-      "encaixa": true
-     },
      {
       "pp": 14338,
       "total": 86031,
@@ -557,21 +532,21 @@
        "COPA"
       ],
       "escalas": 1,
-      "duracao_min": 882,
-      "saida": "2027-07-18 00:15",
-      "chegada": "2027-07-18 13:57",
+      "duracao_min": 1077,
+      "saida": "2027-07-19 00:15",
+      "chegada": "2027-07-19 17:12",
       "encaixa": false
      },
      {
-      "pp": 5341,
-      "total": 32044,
+      "pp": 4234,
+      "total": 25404,
       "cias": [
-       "LATAM"
+       "COPA"
       ],
       "escalas": 1,
-      "duracao_min": 755,
-      "saida": "2027-07-19 08:35",
-      "chegada": "2027-07-19 20:10",
+      "duracao_min": 1588,
+      "saida": "2027-07-19 08:00",
+      "chegada": "2027-07-20 09:28",
       "encaixa": false
      }
     ],
@@ -581,11 +556,11 @@
    },
    "26 a 30 de julho": {
     "menor_pp": 4234,
-    "menor_encaixa_pp": 5838,
+    "menor_encaixa_pp": 6586,
     "opcoes": [
      {
-      "pp": 5838,
-      "total": 35026,
+      "pp": 6586,
+      "total": 39516,
       "cias": [
        "Avianca",
        "Gol"
@@ -607,6 +582,18 @@
       "duracao_min": 975,
       "saida": "2027-07-25 19:45",
       "chegada": "2027-07-26 11:00",
+      "encaixa": true
+     },
+     {
+      "pp": 34498,
+      "total": 206989,
+      "cias": [
+       "COPA"
+      ],
+      "escalas": 1,
+      "duracao_min": 613,
+      "saida": "2027-07-26 00:15",
+      "chegada": "2027-07-26 09:28",
       "encaixa": true
      },
      {

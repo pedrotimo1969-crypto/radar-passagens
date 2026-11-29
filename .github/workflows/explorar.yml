@@ -1,0 +1,14 @@
+name: Explorar pernoite (temporário)
+on:
+  push:
+    branches: [claude/project-thread-o1zu0z]
+    paths: [tmp_explorar/**]
+jobs:
+  explorar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - env: {SERPAPI_KEY: "${{ secrets.SERPAPI_KEY }}"}
+        run: python tmp_explorar/explorar.py

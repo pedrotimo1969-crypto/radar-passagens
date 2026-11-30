@@ -641,22 +641,9 @@
        "COPA"
       ],
       "escalas": 1,
-      "duracao_min": 1727,
+      "duracao_min": 1588,
       "saida": "2027-07-18 08:00",
-      "chegada": "2027-07-19 11:47",
-      "encaixa": true
-     },
-     {
-      "pp": 8812,
-      "total": 52869,
-      "cias": [
-       "Avianca",
-       "Gol"
-      ],
-      "escalas": 2,
-      "duracao_min": 930,
-      "saida": "2027-07-18 20:55",
-      "chegada": "2027-07-19 11:25",
+      "chegada": "2027-07-19 09:28",
       "encaixa": true
      },
      {
@@ -673,27 +660,15 @@
       "encaixa": true
      },
      {
-      "pp": 34498,
-      "total": 206989,
-      "cias": [
-       "COPA"
-      ],
-      "escalas": 1,
-      "duracao_min": 613,
-      "saida": "2027-07-19 00:15",
-      "chegada": "2027-07-19 09:28",
-      "encaixa": true
-     },
-     {
       "pp": 4234,
       "total": 25404,
       "cias": [
        "COPA"
       ],
       "escalas": 1,
-      "duracao_min": 882,
+      "duracao_min": 1077,
       "saida": "2027-07-18 00:15",
-      "chegada": "2027-07-18 13:57",
+      "chegada": "2027-07-18 17:12",
       "encaixa": false
      },
      {
@@ -703,9 +678,9 @@
        "COPA"
       ],
       "escalas": 1,
-      "duracao_min": 1077,
-      "saida": "2027-07-19 00:15",
-      "chegada": "2027-07-19 17:12",
+      "duracao_min": 1588,
+      "saida": "2027-07-19 08:00",
+      "chegada": "2027-07-20 09:28",
       "encaixa": false
      }
     ],
@@ -715,31 +690,18 @@
    },
    "26 a 30 de julho": {
     "menor_pp": 4234,
-    "menor_encaixa_pp": 6552,
+    "menor_encaixa_pp": 6557,
     "opcoes": [
      {
-      "pp": 6552,
-      "total": 39311,
+      "pp": 6557,
+      "total": 39341,
       "cias": [
        "Avianca",
        "Gol"
       ],
       "escalas": 2,
-      "duracao_min": 955,
-      "saida": "2027-07-25 20:30",
-      "chegada": "2027-07-26 11:25",
-      "encaixa": true
-     },
-     {
-      "pp": 7490,
-      "total": 44937,
-      "cias": [
-       "Avianca",
-       "Gol"
-      ],
-      "escalas": 2,
-      "duracao_min": 930,
-      "saida": "2027-07-25 20:55",
+      "duracao_min": 950,
+      "saida": "2027-07-25 20:35",
       "chegada": "2027-07-26 11:25",
       "encaixa": true
      },
@@ -775,9 +737,9 @@
        "COPA"
       ],
       "escalas": 1,
-      "duracao_min": 882,
+      "duracao_min": 1011,
       "saida": "2027-07-25 00:15",
-      "chegada": "2027-07-25 13:57",
+      "chegada": "2027-07-25 16:06",
       "encaixa": false
      },
      {
@@ -787,9 +749,9 @@
        "COPA"
       ],
       "escalas": 1,
-      "duracao_min": 1011,
+      "duracao_min": 1077,
       "saida": "2027-07-26 00:15",
-      "chegada": "2027-07-26 16:06",
+      "chegada": "2027-07-26 17:12",
       "encaixa": false
      }
     ],

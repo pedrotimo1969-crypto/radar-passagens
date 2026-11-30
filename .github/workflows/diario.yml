@@ -32,10 +32,17 @@ jobs:
 
       - name: Já rodou hoje?
         id: hoje
+        env:
+          TZ: America/Sao_Paulo
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "\"data\": \"$(date -u +%F)\"" dados/historico.json 2>/dev/null; then
-            echo "Já temos os preços de hoje; pulando a execução reserva."
-            echo "pular=true" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "$(date +%-H)" -lt 7 ]; then
+              echo "Madrugada em Brasília (agendamento atrasado do dia anterior); pulando."
+              echo "pular=true" >> "$GITHUB_OUTPUT"
+            elif grep -q "\"data\": \"$(date +%F)\"" dados/historico.json 2>/dev/null; then
+              echo "Já temos os preços de hoje; pulando."
+              echo "pular=true" >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - uses: actions/setup-python@v5

@@ -19,6 +19,7 @@ import tomllib
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import analise
 import email_diario
@@ -158,7 +159,7 @@ def main() -> None:
     ap.add_argument("--sem-email", action="store_true")
     args = ap.parse_args()
     cfg = carregar_config()
-    hoje = dt.date.today()
+    hoje = dt.datetime.now(ZoneInfo("America/Sao_Paulo")).date()  # dia no horário de Brasília
     if all(dt.date.fromisoformat(p["chegada"]) < hoje for p in cfg["periodos"]):
         print("A viagem já passou. Boa viagem! 🌴 Nada a fazer.")
         return

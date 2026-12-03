@@ -128,6 +128,50 @@ def lista_voos(a: dict, pax: int) -> str:
     return f'<div class="voos"><h4>{html.escape(a["nome"])}</h4><ul>{itens}</ul>{link}</div>'
 
 
+def secao_pernoite(cfg: dict, r: dict, pax: int) -> str:
+    pn = cfg.get("pernoite", {})
+    ps = r.get("pernoite") or []
+    if not ps:
+        return ""
+    cards = ""
+    for a, cor in zip(ps, CORES):
+        if a["hoje"] is None:
+            cards += (f'<article class="card per" style="--cor:{cor}"><header><span class="bolinha"></span>'
+                      f'<h3>{html.escape(a["nome"])}</h3></header><p class="nota">Hoje nenhum voo chega na véspera.</p></article>')
+            continue
+        if a["economia_pp"] is None:
+            comp = "Hoje não há voo chegando cedinho no dia para comparar."
+        elif a["economia_pp"] > 0:
+            comp = f'<b style="color:var(--verde)">{brl(a["economia_pp"])} mais barato</b> por pessoa que chegar cedinho no dia ({brl(a["cedo_pp"])}).'
+        else:
+            comp = f'<b style="color:var(--verm)">{brl(-a["economia_pp"])} mais caro</b> que chegar cedinho no dia ({brl(a["cedo_pp"])}). Não compensa hoje.'
+        voos = ""
+        for o in a["opcoes"]:
+            esc = "direto" if o["escalas"] == 0 else f'{o["escalas"]} escala' + ("s" if o["escalas"] > 1 else "")
+            voos += (f'<li><div class="v-cia">{html.escape(" + ".join(o["cias"]))}</div>'
+                     f'<div class="v-inf">sai {dc(o["saida"])} {hhmm(o["saida"])} → chega {dc(o["chegada"])} {hhmm(o["chegada"])} · {esc}</div>'
+                     f'<div class="v-p">{brl(o["pp"])}<small>só o voo</small></div></li>')
+        cards += f'''<article class="card per" style="--cor:{cor}">
+  <header><span class="bolinha"></span><h3>{html.escape(a["nome"])}</h3></header>
+  <div class="pp">{brl(a["hoje"])}<small>/pessoa com hotel</small></div>
+  <div class="tot">voo {brl(a["voo_pp"])} + hotel {brl(a["hotel_pp"])} · {brl(a["total"])} p/ {pax}</div>
+  <div class="badge {a["status"]}">{a["titulo"]}</div>
+  <p class="nota" style="font-size:14px;color:var(--tinta)">{comp}</p>
+  <dl><div><dt>Menor já visto</dt><dd>{brl(a["min"][1])} <small>{dc(a["min"][0])}</small></dd></div>
+  <div><dt>Noites extras</dt><dd>1 em Punta Cana</dd></div></dl>
+  <div class="voos"><ul>{voos}</ul></div>
+</article>'''
+    return f'''<h2 class="sec" id="pernoite">Estratégia: chegar na véspera 🛏️</h2>
+<p class="nota" style="font-size:14px;margin:-4px 0 14px">Em vez de pagar caro pelo voo que chega cedinho, pegamos o voo barato que chega
+em Punta Cana <b>no dia anterior</b>, dormimos 1 noite num hotel simples perto do aeroporto ou em Bávaro e no dia seguinte já estamos no Hard Rock
+desde cedo. Mesmo bilhete, sem risco de perder conexão. Hotel estimado em {brl(pn.get("hotel_por_quarto", 600))} por quarto ×
+{pn.get("quartos", 3)} quartos (ajuste em <code>config.toml</code>).</p>
+<div class="duas">{cards}</div>
+<p class="nota">💡 E dormir no meio do caminho (Panamá, Bogotá, Miami) em bilhetes separados? Testamos em 29/nov: Brasília↔Panamá (R$ 3.342) +
+Panamá↔Punta Cana (R$ 2.860) já dá R$ 6.200 por pessoa só de voo, mais 2 noites de hotel. Bogotá ficou mais caro, Miami exige visto americano,
+e bilhetes separados não protegem se um voo atrasar. Por isso a estratégia é dormir no próprio destino.</p>'''
+
+
 def resumo_geral(cfg: dict, r: dict) -> str:
     pers, m = r["periodos"], r["melhor"]
     frases = []
@@ -258,6 +302,8 @@ def pagina(cfg: dict, hist: list, r: dict) -> str:
 
 <h2 class="sec">Melhores voos de hoje</h2>
 <section class="card">{"".join(lista_voos(a, pax) for a in pers)}</section>
+
+{secao_pernoite(cfg, r, pax)}
 
 <h2 class="sec">Resumo geral</h2>
 <section class="card geral">{resumo_geral(cfg, r)}</section>

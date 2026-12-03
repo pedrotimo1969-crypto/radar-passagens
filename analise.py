@@ -86,16 +86,57 @@ def analisar_periodo(cfg: dict, hist: list, nome: str) -> dict | None:
     }
 
 
+def _vespera(reg: dict, chegada: str) -> list:
+    """Voos que chegam no dia anterior. Registros antigos não têm o campo; olhamos as opções guardadas."""
+    if "opcoes_vespera" in reg:
+        return reg["opcoes_vespera"]
+    dia = (dt.date.fromisoformat(chegada) - dt.timedelta(days=1)).isoformat()
+    return sorted((o for o in reg.get("opcoes", []) if (o.get("chegada") or "")[:10] == dia), key=lambda o: o["pp"])
+
+
+def analisar_pernoite(cfg: dict, hist: list, nome: str) -> dict | None:
+    """Estratégia: voo que chega em Punta Cana na véspera + 1 noite de hotel."""
+    pn = cfg.get("pernoite", {})
+    per = next((p for p in cfg["periodos"] if p["nome"] == nome), None)
+    if not pn.get("ativo", True) or per is None:
+        return None
+    pax = cfg["viagem"].get("adultos", 1) + cfg["viagem"].get("criancas", 0)
+    hotel_pp = round(pn.get("hotel_por_quarto", 600) * pn.get("quartos", 3) / pax)
+    serie = [(h["data"], v[0]["pp"] + hotel_pp) for h in hist
+             if (v := _vespera(h["periodos"].get(nome, {}), per["chegada"]))]
+    reg = hist[-1]["periodos"].get(nome, {})
+    opcoes = _vespera(reg, per["chegada"])
+    if not opcoes:
+        return {"nome": nome, "hoje": None, "serie": serie, "hotel_pp": hotel_pp, "opcoes": []}
+    voo = opcoes[0]["pp"]
+    total_pp = voo + hotel_pp
+    cedo = reg.get("menor_encaixa_pp")
+    cls, titulo = status(total_pp, cfg["metas"])
+    return {
+        "nome": nome, "voo_pp": voo, "hotel_pp": hotel_pp, "hoje": total_pp, "total": total_pp * pax,
+        "cedo_pp": cedo, "economia_pp": None if cedo is None else cedo - total_pp,
+        "min": min(serie, key=lambda t: t[1]), "serie": serie, "status": cls, "titulo": titulo,
+        "opcoes": opcoes, "noites": 1,
+    }
+
+
 def analisar(cfg: dict, hist: list) -> dict:
     hoje = dt.date.fromisoformat(hist[-1]["data"])
     pers = [a for p in cfg["periodos"] if (a := analisar_periodo(cfg, hist, p["nome"]))]
     melhor = min(pers, key=lambda a: a["hoje"]) if pers else None
     primeira = min(dt.date.fromisoformat(p["chegada"]) for p in cfg["periodos"])
     dias = (primeira - hoje).days
+    pernoite = [a for p in cfg["periodos"] if (a := analisar_pernoite(cfg, hist, p["nome"]))]
     alerta = None
     alertas = [a for a in pers if a["status"] == "alerta"]
     if alertas:
         a = min(alertas, key=lambda a: a["hoje"])
         alerta = f"{a['nome']}: {brl(a['hoje'])} por pessoa ({brl(a['total'])} no total)"
-    return {"data": hoje, "dias": dias, "periodos": pers, "melhor": melhor,
+    else:
+        alertas_p = [a for a in pernoite if a["hoje"] and a["status"] == "alerta"]
+        if alertas_p:
+            a = min(alertas_p, key=lambda a: a["hoje"])
+            alerta = (f"{a['nome']} chegando na véspera: {brl(a['hoje'])} por pessoa já com o hotel "
+                      f"({brl(a['total'])} no total)")
+    return {"data": hoje, "dias": dias, "periodos": pers, "melhor": melhor, "pernoite": pernoite,
             "alerta": alerta, "janela": janela_compra(dias), "n_dias": len(hist)}

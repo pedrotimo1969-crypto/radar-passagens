@@ -1266,24 +1266,11 @@
    },
    "26 a 30 de julho": {
     "menor_pp": 4282,
-    "menor_encaixa_pp": 6233,
+    "menor_encaixa_pp": 5678,
     "opcoes": [
      {
-      "pp": 6233,
-      "total": 37397,
-      "cias": [
-       "Avianca",
-       "Gol"
-      ],
-      "escalas": 2,
-      "duracao_min": 955,
-      "saida": "2027-07-25 20:30",
-      "chegada": "2027-07-26 11:25",
-      "encaixa": true
-     },
-     {
-      "pp": 7097,
-      "total": 42581,
+      "pp": 5678,
+      "total": 34070,
       "cias": [
        "Avianca",
        "Gol"
@@ -1332,15 +1319,15 @@
       "encaixa": false
      },
      {
-      "pp": 4282,
-      "total": 25689,
+      "pp": 4885,
+      "total": 29308,
       "cias": [
-       "COPA"
+       "LATAM"
       ],
       "escalas": 1,
-      "duracao_min": 882,
-      "saida": "2027-07-26 00:15",
-      "chegada": "2027-07-26 13:57",
+      "duracao_min": 755,
+      "saida": "2027-07-26 08:35",
+      "chegada": "2027-07-26 20:10",
       "encaixa": false
      }
     ],

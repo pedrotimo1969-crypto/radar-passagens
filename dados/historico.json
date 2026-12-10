@@ -1969,5 +1969,151 @@
     "link": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTA3LTI1agcIARIDQlNCcgcIARIDUFVKGiISCjIwMjctMDctMzBAEUgXagcIARIDUFVKcgcIARIDQlNCQAFAAUABQAFAAUABSAFwAZgBAQ&tfu=EgIIAQ"
    }
   }
+ },
+ {
+  "data": "2026-12-10",
+  "periodos": {
+   "19 a 23 de julho": {
+    "menor_pp": 4341,
+    "menor_encaixa_pp": 4341,
+    "opcoes": [
+     {
+      "pp": 4341,
+      "total": 26044,
+      "cias": [
+       "COPA"
+      ],
+      "escalas": 1,
+      "duracao_min": 1588,
+      "saida": "2027-07-18 08:00",
+      "chegada": "2027-07-19 09:28",
+      "encaixa": true
+     },
+     {
+      "pp": 9736,
+      "total": 58413,
+      "cias": [
+       "Avianca",
+       "Gol"
+      ],
+      "escalas": 2,
+      "duracao_min": 930,
+      "saida": "2027-07-18 20:55",
+      "chegada": "2027-07-19 11:25",
+      "encaixa": true
+     },
+     {
+      "pp": 14703,
+      "total": 88218,
+      "cias": [
+       "American",
+       "Gol"
+      ],
+      "escalas": 2,
+      "duracao_min": 975,
+      "saida": "2027-07-18 19:45",
+      "chegada": "2027-07-19 11:00",
+      "encaixa": true
+     },
+     {
+      "pp": 35381,
+      "total": 212285,
+      "cias": [
+       "COPA"
+      ],
+      "escalas": 1,
+      "duracao_min": 613,
+      "saida": "2027-07-19 00:15",
+      "chegada": "2027-07-19 09:28",
+      "encaixa": true
+     },
+     {
+      "pp": 4341,
+      "total": 26044,
+      "cias": [
+       "COPA"
+      ],
+      "escalas": 1,
+      "duracao_min": 1077,
+      "saida": "2027-07-18 00:15",
+      "chegada": "2027-07-18 17:12",
+      "encaixa": false
+     },
+     {
+      "pp": 4511,
+      "total": 27068,
+      "cias": [
+       "COPA"
+      ],
+      "escalas": 1,
+      "duracao_min": 1011,
+      "saida": "2027-07-18 00:15",
+      "chegada": "2027-07-18 16:06",
+      "encaixa": false
+     }
+    ],
+    "nivel": null,
+    "faixa_pp": null,
+    "link": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTA3LTE4agcIARIDQlNCcgcIARIDUFVKGiISCjIwMjctMDctMjNAEUgXagcIARIDUFVKcgcIARIDQlNCQAFAAUABQAFAAUABSAFwAZgBAQ&tfu=EgIIAQ"
+   },
+   "26 a 30 de julho": {
+    "menor_pp": 4952,
+    "menor_encaixa_pp": 14703,
+    "opcoes": [
+     {
+      "pp": 14703,
+      "total": 88218,
+      "cias": [
+       "American",
+       "Gol"
+      ],
+      "escalas": 2,
+      "duracao_min": 975,
+      "saida": "2027-07-25 19:45",
+      "chegada": "2027-07-26 11:00",
+      "encaixa": true
+     },
+     {
+      "pp": 35381,
+      "total": 212285,
+      "cias": [
+       "COPA"
+      ],
+      "escalas": 1,
+      "duracao_min": 613,
+      "saida": "2027-07-26 00:15",
+      "chegada": "2027-07-26 09:28",
+      "encaixa": true
+     },
+     {
+      "pp": 4952,
+      "total": 29711,
+      "cias": [
+       "LATAM"
+      ],
+      "escalas": 1,
+      "duracao_min": 755,
+      "saida": "2027-07-26 08:35",
+      "chegada": "2027-07-26 20:10",
+      "encaixa": false
+     },
+     {
+      "pp": 5202,
+      "total": 31212,
+      "cias": [
+       "LATAM"
+      ],
+      "escalas": 1,
+      "duracao_min": 755,
+      "saida": "2027-07-25 08:35",
+      "chegada": "2027-07-25 20:10",
+      "encaixa": false
+     }
+    ],
+    "nivel": null,
+    "faixa_pp": null,
+    "link": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTA3LTI1agcIARIDQlNCcgcIARIDUFVKGiISCjIwMjctMDctMzBAEUgXagcIARIDUFVKcgcIARIDQlNCQAFAAUABQAFAAUABSAFwAZgBAQ&tfu=EgIIAQ"
+   }
+  }
  }
 ]

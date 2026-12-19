@@ -3181,5 +3181,119 @@
     "link": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTA3LTI1agcIARIDQlNCcgcIARIDUFVKGiISCjIwMjctMDctMzBAEUgXagcIARIDUFVKcgcIARIDQlNCQAFAAUABQAFAAUABSAFwAZgBAQ&tfu=EgIIAQ"
    }
   }
+ },
+ {
+  "data": "2026-12-19",
+  "periodos": {
+   "19 a 23 de julho": {
+    "menor_pp": 4427,
+    "menor_encaixa_pp": 14691,
+    "opcoes": [
+     {
+      "pp": 14691,
+      "total": 88148,
+      "cias": [
+       "American",
+       "Gol"
+      ],
+      "escalas": 2,
+      "duracao_min": 975,
+      "saida": "2027-07-18 19:45",
+      "chegada": "2027-07-19 11:00",
+      "encaixa": true
+     },
+     {
+      "pp": 4427,
+      "total": 26562,
+      "cias": [
+       "Avianca",
+       "Gol"
+      ],
+      "escalas": 2,
+      "duracao_min": 1390,
+      "saida": "2027-07-19 18:35",
+      "chegada": "2027-07-20 16:45",
+      "encaixa": false
+     },
+     {
+      "pp": 4427,
+      "total": 26562,
+      "cias": [
+       "Avianca",
+       "Gol"
+      ],
+      "escalas": 2,
+      "duracao_min": 1390,
+      "saida": "2027-07-19 18:35",
+      "chegada": "2027-07-20 16:45",
+      "encaixa": false
+     }
+    ],
+    "nivel": null,
+    "faixa_pp": null,
+    "link": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTA3LTE4agcIARIDQlNCcgcIARIDUFVKGiISCjIwMjctMDctMjNAEUgXagcIARIDUFVKcgcIARIDQlNCQAFAAUABQAFAAUABSAFwAZgBAQ&tfu=EgIIAQ"
+   },
+   "26 a 30 de julho": {
+    "menor_pp": 4427,
+    "menor_encaixa_pp": 6768,
+    "opcoes": [
+     {
+      "pp": 6768,
+      "total": 40608,
+      "cias": [
+       "Avianca",
+       "Gol"
+      ],
+      "escalas": 2,
+      "duracao_min": 955,
+      "saida": "2027-07-25 20:30",
+      "chegada": "2027-07-26 11:25",
+      "encaixa": true
+     },
+     {
+      "pp": 14691,
+      "total": 88148,
+      "cias": [
+       "American",
+       "Gol"
+      ],
+      "escalas": 2,
+      "duracao_min": 975,
+      "saida": "2027-07-25 19:45",
+      "chegada": "2027-07-26 11:00",
+      "encaixa": true
+     },
+     {
+      "pp": 4427,
+      "total": 26562,
+      "cias": [
+       "Avianca",
+       "Gol"
+      ],
+      "escalas": 2,
+      "duracao_min": 1070,
+      "saida": "2027-07-26 18:35",
+      "chegada": "2027-07-27 11:25",
+      "encaixa": false
+     },
+     {
+      "pp": 4455,
+      "total": 26729,
+      "cias": [
+       "Avianca",
+       "Gol"
+      ],
+      "escalas": 2,
+      "duracao_min": 1280,
+      "saida": "2027-07-26 20:25",
+      "chegada": "2027-07-27 16:45",
+      "encaixa": false
+     }
+    ],
+    "nivel": null,
+    "faixa_pp": null,
+    "link": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhoeEgoyMDI3LTA3LTI1agcIARIDQlNCcgcIARIDUFVKGiISCjIwMjctMDctMzBAEUgXagcIARIDUFVKcgcIARIDQlNCQAFAAUABQAFAAUABSAFwAZgBAQ&tfu=EgIIAQ"
+   }
+  }
  }
 ]

@@ -9,16 +9,11 @@ adultos   = 6
 criancas  = 0
 classe    = "economica"    # economica | premium | executiva | primeira
 
-# As datas em estudo. "chegada" = dia em que queremos ESTAR em Punta Cana cedinho.
+# Período confirmado. "chegada" = dia em que queremos ESTAR em Punta Cana cedinho.
 [[periodos]]
 nome    = "19 a 23 de julho"
 chegada = "2027-07-19"
 volta   = "2027-07-23"
-
-[[periodos]]
-nome    = "26 a 30 de julho"
-chegada = "2027-07-26"
-volta   = "2027-07-30"
 
 [preferencias]
 chegar_ate     = 12   # chegar em Punta Cana até essa hora do dia da chegada

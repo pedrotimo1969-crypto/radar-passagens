@@ -20,7 +20,7 @@ def corpo(cfg: dict, r: dict) -> str:
             f'{"▼" if a["delta"] < 0 else "▲"} {brl(abs(a["delta"]))} vs. ontem' if a["delta"] else "igual a ontem")
         cor_d = "#16a34a" if (a["delta"] or 0) < 0 else "#dc2626" if (a["delta"] or 0) > 0 else "#64748b"
         linhas += f'''<tr><td style="padding:16px;border-top:1px solid #e3eae9">
-  <div style="font:600 15px Arial;color:#13283a">{a["nome"]}{" ⭐" if a is r["melhor"] else ""}</div>
+  <div style="font:600 15px Arial;color:#13283a">{a["nome"]}{" ⭐" if len(r["periodos"]) > 1 and a is r["melhor"] else ""}</div>
   <div style="font:12px Arial;color:#64748b">menor já visto: {brl(a["min"][1])} · {a["tendencia"][1]}</div></td>
   <td style="padding:16px;border-top:1px solid #e3eae9;text-align:right">
   <div style="font:bold 22px Georgia;color:#13283a">{brl(a["hoje"])}<span style="font:12px Arial;color:#64748b">/pessoa</span></div>

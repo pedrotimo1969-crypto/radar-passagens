@@ -71,7 +71,7 @@ def grafico(pers: list, metas: dict) -> str:
         pts = [(x(idx[d]), y(v)) for d, v in a["serie"]]
         s += f'<polyline points="{" ".join(f"{px:.1f},{py:.1f}" for px, py in pts)}" fill="none" stroke="{cor}" class="linha"/>'
         s += f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="6" fill="{cor}" class="ponto"/>'
-    legenda = "".join(f'<span><i style="background:{c}"></i>{html.escape(a["nome"])}</span>' for a, c in zip(pers, CORES))
+    legenda = "" if len(pers) == 1 else "".join(f'<span><i style="background:{c}"></i>{html.escape(a["nome"])}</span>' for a, c in zip(pers, CORES))
     return (f'<div class="legenda">{legenda}<span><i class="li-zona"></i>perto de {brl(metas["alerta"])}</span></div>'
             f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Preço por pessoa ao longo do tempo">{s}</svg>')
 
@@ -101,31 +101,55 @@ def tabela_oscilacoes(pers: list) -> str:
         ("Dias na zona de alerta", lambda a: str(a["dias_alerta"])),
     ]
     cab = "".join(f'<th style="color:{c}">{html.escape(a["nome"])}</th>' for a, c in zip(pers, CORES))
+    cab = f"<thead><tr><th></th>{cab}</tr></thead>" if len(pers) > 1 else ""
     corpo = "".join(f"<tr><td>{r}</td>" + "".join(f"<td>{f(a)}</td>" for a in pers) + "</tr>" for r, f in linhas)
-    return f'<div class="tab"><table><thead><tr><th></th>{cab}</tr></thead><tbody>{corpo}</tbody></table></div>'
+    return f'<div class="tab"><table>{cab}<tbody>{corpo}</tbody></table></div>'
 
 
 def previsoes(pers: list, r: dict) -> str:
     cards = ""
     for a, c in zip(pers, CORES):
+        rot = "Daqui a 7 dias" if len(pers) == 1 else f'{html.escape(a["nome"])} · daqui a 7 dias'
         lo, hi = a["prev7_faixa"]
-        cards += f'''<div class="prev" style="--cor:{c}"><div class="rot">{html.escape(a["nome"])} · daqui a 7 dias</div>
+        cards += f'''<div class="prev" style="--cor:{c}"><div class="rot">{rot}</div>
   <div class="prev-v">≈ {brl(a["prev7"])}</div><div class="nota" style="margin:0">provável entre {brl(lo)} e {brl(hi)} · {a["tendencia"][1]}</div></div>'''
     return f'''<div class="prevs">{cards}</div>
 <p class="janela">🗓️ {html.escape(r["janela"])}</p>
 <p class="nota">Previsão estatística simples, feita com a tendência das últimas 2 semanas. Companhias aéreas mudam preços sem aviso, então use como termômetro, não como garantia.</p>'''
 
 
-def lista_voos(a: dict, pax: int) -> str:
+def etiqueta(o: dict, chegada: str) -> str:
+    if o["encaixa"]:
+        return '<span class="ok-h">✓ chega cedo</span>'
+    if o["chegada"] and o["chegada"][:10] < chegada:
+        return '<span class="no-h">chega antes</span>'
+    return '<span class="no-h">chega tarde</span>'
+
+
+def mais_barato(a: dict, pax: int) -> str:
+    """Destaque do voo mais barato quando ele não chega no horário desejado."""
+    o = min(a["opcoes"], key=lambda o: o["pp"])
+    if o["encaixa"] or o["pp"] >= a["hoje"]:
+        return ""
+    return f'''<section class="card barato">
+  <div><div class="rot">Mais barato em qualquer horário</div>
+    <div class="v-cia">{html.escape(" + ".join(o["cias"]))}</div>
+    <div class="v-inf">sai {dc(o["saida"])} {hhmm(o["saida"])} → chega {dc(o["chegada"]) if o["chegada"] else ""} {hhmm(o["chegada"])}</div></div>
+  <div class="v-p">{brl(o["pp"])}<small>{brl(o["total"])} p/ {pax}</small></div>
+</section>'''
+
+
+def lista_voos(a: dict, pax: int, chegada: str, titulo: bool) -> str:
     itens = ""
     for o in a["opcoes"]:
         esc = "direto" if o["escalas"] == 0 else f'{o["escalas"]} escala' + ("s" if o["escalas"] > 1 else "")
-        tag = '<span class="ok-h">✓ chega cedo</span>' if o["encaixa"] else '<span class="no-h">chega tarde</span>'
+        tag = etiqueta(o, chegada)
         itens += f'''<li><div class="v-cia">{html.escape(" + ".join(o["cias"]))} {tag}</div>
   <div class="v-inf">sai {dc(o["saida"])} {hhmm(o["saida"])} → chega {dc(o["chegada"]) if o["chegada"] else ""} {hhmm(o["chegada"])} · {esc} · {dur(o.get("duracao_min"))}</div>
   <div class="v-p">{brl(o["pp"])}<small>{brl(o["total"])} p/ {pax}</small></div></li>'''
+    cab = f'<h4>{html.escape(a["nome"])}</h4>' if titulo else ""
     link = f'<a class="btn" href="{html.escape(a["link"])}">Abrir no Google Flights</a>' if a.get("link") else ""
-    return f'<div class="voos"><h4>{html.escape(a["nome"])}</h4><ul>{itens}</ul>{link}</div>'
+    return f'<div class="voos">{cab}<ul>{itens}</ul>{link}</div>'
 
 
 def resumo_geral(cfg: dict, r: dict) -> str:
@@ -139,7 +163,8 @@ def resumo_geral(cfg: dict, r: dict) -> str:
         frases.append(f"Hoje a opção <b>{html.escape(m['nome'])}</b> está {brl(dif)} mais barata por pessoa "
                       f"({brl(dif * cfg['viagem'].get('adultos', 1))} no total) que {html.escape(outro['nome'])}.")
     for a in pers:
-        frases.append(f"{html.escape(a['nome'])}: {a['tendencia'][1].lower()}, menor valor visto foi {brl(a['min'][1])} em {dc(a['min'][0])}.")
+        inicio = f"{html.escape(a['nome'])}: {a['tendencia'][1].lower()}" if len(pers) > 1 else a["tendencia"][1]
+        frases.append(f"{inicio}, menor valor visto foi {brl(a['min'][1])} em {dc(a['min'][0])}.")
     frases.append(f"Estamos acompanhando há {r['n_dias']} dia{'s' if r['n_dias'] != 1 else ''}.")
     return "<p>" + "</p><p>".join(frases) + "</p>"
 
@@ -204,6 +229,8 @@ td{padding:10px 8px;border-top:1px solid var(--linha);text-align:right}td:first-
 .ok-h,.no-h{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:6px;white-space:nowrap}
 .ok-h{background:color-mix(in srgb,var(--verde) 16%,transparent);color:var(--verde)}.no-h{background:var(--linha);color:var(--suave)}
 .btn{display:block;text-align:center;margin-top:12px;padding:11px;border-radius:12px;background:var(--c2);color:#fff;text-decoration:none;font-weight:600}
+.barato{display:flex;justify-content:space-between;align-items:center;gap:14px;border-left:5px solid var(--c2)}.barato .v-cia{margin-top:4px}.barato .v-p{white-space:nowrap}
+.um .prevs{grid-template-columns:1fr}.um .voos li:first-child{border-top:0}.um tr:first-child td{border-top:0}
 .geral p{margin:0 0 10px}
 footer{text-align:center;color:var(--suave);font-size:12px;margin-top:28px}footer a{color:inherit}
 @media (max-width:620px){.hero,.duas,.prevs{grid-template-columns:1fr}
@@ -221,6 +248,19 @@ def pagina(cfg: dict, hist: list, r: dict) -> str:
         "ok": f"Entre {brl(cfg['metas']['bom'])} e {brl(cfg['metas']['ok'])} por pessoa. Dá, mas dá pra esperar melhor.",
         "caro": f"Acima de {brl(cfg['metas']['ok'])} por pessoa. Vamos esperar baixar.",
     }[m["status"]]
+    unico = len(pers) == 1
+    chegadas = {p["nome"]: p["chegada"] for p in cfg["periodos"]}
+    datas = f"{html.escape(m['nome'])} · " if unico else ""
+    rotulo = "Melhor preço hoje" + ("" if unico else f" · {html.escape(m['nome'])}")
+    aviso = "" if m["encaixa"] else '<p class="nota">⚠️ Hoje nenhum voo chega cedinho; mostrando o mais barato.</p>'
+    if unico:
+        meio = mais_barato(m, pax)
+        if meio:
+            rotulo = "Melhor preço chegando cedo"
+    else:
+        cards = "".join(card_periodo(a, c, a is m) for a, c in zip(pers, CORES))
+        meio = f'<h2 class="sec">As datas, lado a lado</h2>\n<div class="duas">{cards}</div>'
+        aviso = ""
     banner = f'<div class="alerta">🎉 ALERTA DE PREÇO: {html.escape(r["alerta"])}</div>' if r["alerta"] else ""
     return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(v["nome"])} · Radar de passagens</title>
@@ -231,20 +271,19 @@ def pagina(cfg: dict, hist: list, r: dict) -> str:
   <div class="kicker">Radar de passagens · atualizado {dl(r["data"])}</div>
   <h1>{html.escape(v["nome"])}</h1>
   <div class="sub">{html.escape(v.get("subtitulo", ""))}</div>
-  <div class="rota">{v["origem"]} ✈ {v["destino"]} · ida e volta · {pax} viajantes · econômica</div>
+  <div class="rota">{datas}{v["origem"]} ✈ {v["destino"]} · ida e volta · {pax} viajantes · econômica</div>
   <div class="contagem">{"Faltam " + str(r["dias"]) + " dias 🌊" if r["dias"] > 0 else "É agora! 🧳"}</div>
 </div>
-<div class="wrap">
+<div class="wrap{" um" if unico else ""}">
 {banner}
 <section class="card hero sobe-topo">
-  <div><div class="rot">Melhor preço hoje · {html.escape(m["nome"])}</div>
+  <div><div class="rot">{rotulo}</div>
     <div class="preco" style="color:{cor_m}">{brl(m["hoje"])}<small>por pessoa</small></div>
-    <div class="tot">{brl(m["total"])} para os {pax} · {delta_html(m)}</div></div>
+    <div class="tot">{brl(m["total"])} para os {pax} · {delta_html(m)}</div>{aviso}</div>
   <div class="veredito {m["status"]}-bg"><h2>{m["titulo"]}</h2><p>{explic}</p></div>
 </section>
 
-<h2 class="sec">As duas datas, lado a lado</h2>
-<div class="duas">{"".join(card_periodo(a, c, a is m) for a, c in zip(pers, CORES))}</div>
+{meio}
 
 <h2 class="sec">Como o preço andou</h2>
 <section class="card">{grafico(pers, cfg["metas"])}
@@ -257,7 +296,7 @@ def pagina(cfg: dict, hist: list, r: dict) -> str:
 <section class="card">{previsoes(pers, r)}</section>
 
 <h2 class="sec">Melhores voos de hoje</h2>
-<section class="card">{"".join(lista_voos(a, pax) for a in pers)}</section>
+<section class="card">{"".join(lista_voos(a, pax, chegadas[a["nome"]], not unico) for a in pers)}</section>
 
 <h2 class="sec">Resumo geral</h2>
 <section class="card geral">{resumo_geral(cfg, r)}</section>
